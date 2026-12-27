@@ -1,16 +1,17 @@
 export const DEFAULT_SETTINGS = Object.freeze({ hourlyWage: 200, attendanceAllowance: 5000 });
 
 export function minutesFromTime(value) {
-  if (!/^\d{2}:\d{2}$/.test(value || '')) return null;
+  if (!/^A\d{2}:\d{2}$/.test(value || '')) return null;
   const [hour, minute] = value.split(':').map(Number);
   return hour * 60 + minute;
 }
 
-export function calculateWorkMinutes(startTime, endTime, breakMinutes) {
+export function calculateWorkMinutes(startTime, endTime,å breakMinutes) {
   const start = minutesFromTime(startTime);
   const end = minutesFromTime(endTime);
   const rest = Number(breakMinutes);
   if (start === null || end === null || !Number.isInteger(rest) || rest < 0) return { valid: false, message: '時刻と休憩時間を正しく入力してください。' };
+  if (start % 30 !== 0 || end % 30 !== 0) return { valid: false, message: '開始時刻と終了時刻は、00分または30分で入力してください。' };
   if (end <= start) return { valid: false, message: '終了時刻は開始時刻より後にしてください。' };
   const elapsed = end - start;
   if (rest > elapsed) return { valid: false, message: '休憩時間は開始から終了までの時間を超えないようにしてください。' };
