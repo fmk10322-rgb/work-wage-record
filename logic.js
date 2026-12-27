@@ -1,12 +1,12 @@
 export const DEFAULT_SETTINGS = Object.freeze({ hourlyWage: 200, attendanceAllowance: 5000 });
 
 export function minutesFromTime(value) {
-  if (!/^A\d{2}:\d{2}$/.test(value || '')) return null;
+  if (!/^\d{2}:\d{2}$/.test(value || '')) return null;
   const [hour, minute] = value.split(':').map(Number);
   return hour * 60 + minute;
 }
 
-export function calculateWorkMinutes(startTime, endTime,å breakMinutes) {
+export function calculateWorkMinutes(startTime, endTime, breakMinutes) {
   const start = minutesFromTime(startTime);
   const end = minutesFromTime(endTime);
   const rest = Number(breakMinutes);
