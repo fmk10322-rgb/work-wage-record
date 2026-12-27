@@ -41,11 +41,11 @@
             <label>日付<input id="record-date" name="date" type="date" required /></label>
             <label>作業形態
               <select id="record-type" name="type" required>
-                <option value="通所">通所</option><option value="在宅">在宅</option>
+                <option value="在宅" selected>在宅</option><option value="通所">通所</option>
               </select>
             </label>
-            <label>開始時刻<input id="start-time" name="startTime" type="time" required /></label>
-            <label>終了時刻<input id="end-time" name="endTime" type="time" required /></label>
+            <label>開始時刻<input id="start-time" name="startTime" type="time" step="1800" required /></label>
+            <label>終了時刻<input id="end-time" name="endTime" type="time" step="1800" required /></label>
             <label>休憩時間（分）<input id="break-minutes" name="breakMinutes" type="number" inputmode="numeric" min="0" step="1" value="0" required /></label>
           </div>
           <label class="full-width">メモ（任意）<textarea id="record-memo" name="memo" rows="2" placeholder="作業内容など"></textarea></label>
