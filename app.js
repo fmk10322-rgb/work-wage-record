@@ -23,7 +23,7 @@ function updatePreview() {
   if (!fields.startTime.value || !fields.endTime.value) { preview.textContent = '開始時刻と終了時刻を入力すると、実作業時間と工賃を表示します。'; return; }
   preview.textContent = result.valid ? `実作業時間：${formatDuration(result.minutes)}　｜　工賃：${formatYen(calculateWage(result.minutes, settings.hourlyWage))}` : result.message;
 }
-function resetForm() { form.reset(); fields.date.value = localDateString(); fields.type.value = '通所'; fields.breakMinutes.value = 0; editingId = null; $('save-record').textContent = '記録を登録する'; $('form-heading').textContent = '作業を記録'; $('cancel-edit').classList.add('hidden'); $('form-error').textContent = ''; updatePreview(); }
+function resetForm() { form.reset(); fields.date.value = localDateString(); fields.type.value = '在宅'; fields.breakMinutes.value = 0; editingId = null; $('save-record').textContent = '記録を登録する'; $('form-heading').textContent = '作業を記録'; $('cancel-edit').classList.add('hidden'); $('form-error').textContent = ''; updatePreview(); }
 function render() { renderMonth(); renderToday(); renderMonthSummary(); renderRecords(); $('hourly-wage').value = settings.hourlyWage; $('attendance-allowance').value = settings.attendanceAllowance; }
 function renderMonth() { $('month-title').textContent = monthTitle(selectedMonth); }
 function renderToday() {
